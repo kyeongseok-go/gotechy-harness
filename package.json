@@ -8,6 +8,7 @@
     "lint": "echo '[하네스] lint 미설정 — 프로젝트의 린터로 교체하라' && exit 1",
     "build": "echo '[하네스] build 미설정 — 프로젝트의 빌드로 교체하라' && exit 1",
     "test": "echo '[하네스] test 미설정 — 프로젝트의 테스트 러너로 교체하라' && exit 1",
+    "gate": "echo '[하네스] gate 미설정 — Stop 훅 완료 게이트 명령을 연결하라 (기본: npm run lint && npm test)' && exit 1",
     "eval": "echo '[하네스] eval 미설정 — docs/evals/README.md의 러너를 연결하라' && exit 1",
     "gen:docs": "echo '[하네스] gen:docs 미설정 — docs/generated/ 재생성 명령을 연결하라 (없으면 exit 0으로 교체)' && exit 1",
     "check:boundaries": "echo '[하네스] check:boundaries 미설정 — dependency-cruiser 등 레이어 검사를 연결하라' && exit 1",

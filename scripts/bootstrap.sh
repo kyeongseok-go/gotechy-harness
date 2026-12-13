@@ -171,6 +171,8 @@ if runner == "vitest" and stack != "none":
 else:
     s["test"] = na("test")
 
+# Stop 훅 완료 게이트(.claude/hooks/stop-gate.sh)가 코드 변경 턴마다 실행하는 명령.
+s["gate"] = "npm run lint --silent && npm test --silent"
 s["check:boundaries"] = (
     "depcruise --config .dependency-cruiser.cjs src" if stack != "none" else na("경계 검사")
 )

@@ -66,14 +66,16 @@ gotechy-harness/
 │   ├── generated/           # 자동 생성 문서 (수동 편집 금지)
 │   └── references/          # llms.txt 벤더링 + 리서치 보고서
 ├── .claude/
-│   ├── settings.json        # 권한 + PreToolUse 가드 hook (guard-bash.sh — 스모크 테스트 필수)
+│   ├── settings.json        # 권한 + PreToolUse 가드 hook + Stop 완료 게이트 hook
 │   ├── hooks/guard-bash.sh  # force push·시크릿 접근·재귀 삭제 차단 (L3 최소 구현)
+│   ├── hooks/stop-gate.sh   # 코드 변경이 npm run gate를 통과하기 전 턴 종료 차단 (L3)
 │   ├── rules/               # paths 스코프 규칙 (코드/테스트/보안)
 │   ├── skills/              # /gotechy-spec(위저드)·design·quality·plan·ship·security·launch + blog-writer v2
 │   └── agents/              # spec-reviewer, security-auditor, doc-gardener
 ├── prompts/                 # 프로덕션 프롬프트 버전 관리
 ├── scripts/
 │   ├── init.sh              # 온보딩 검사 (npm run init:harness)
+│   ├── test-stop-gate.sh    # Stop 훅 회귀 테스트 (init.sh [6]이 호출)
 │   └── bootstrap.sh         # --fix 시 실제로 채우는 부트스트래퍼
 ├── .github/workflows/ci.yml # 완료 게이트의 CI 미러 (격리된 채점자)
 └── .dependency-cruiser.cjs  # 레이어 경계 기계 강제

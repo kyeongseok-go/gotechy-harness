@@ -19,3 +19,6 @@ CLAUDE.local.md
 
 # LLM 관측 로그 (집계 결과만 generated/로)
 logs/llm/*.jsonl
+
+# Stop 훅 완료 게이트 상태 (세션별 차단 횟수·통과 해시)
+.claude/.stop-gate/

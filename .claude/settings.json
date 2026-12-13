@@ -4,6 +4,7 @@
       "Bash(npm run lint)",
       "Bash(npm run build)",
       "Bash(npm test)",
+      "Bash(npm run gate)",
       "Bash(npm run test:*)",
       "Bash(npm run gen:docs)",
       "Bash(npm run check:boundaries)",
@@ -27,6 +28,17 @@
             "type": "command",
             "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/guard-bash.sh\"",
             "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/stop-gate.sh\"",
+            "timeout": 300
           }
         ]
       }

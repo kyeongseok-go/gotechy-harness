@@ -92,7 +92,29 @@ else
 fi
 
 echo
-echo "[6] 템플릿 잔재 안내"
+echo "[6] Stop 훅 완료 게이트 검사 (등록·존재·회귀 테스트)"
+# Stop 훅은 스크립트가 없거나 settings timeout에 걸리면 Claude Code가 조용히 종료를 허용한다(fail-open).
+# 훅 안에서는 막을 수 없으므로 등록과 존재를 여기서 기계로 검사한다.
+STOP_OK=1
+if [ ! -f .claude/hooks/stop-gate.sh ]; then
+  echo ".claude/hooks/stop-gate.sh 없음 — 완료 게이트가 꺼진 상태다."; STOP_OK=0
+fi
+STOP_TIMEOUT=$(python3 -c 'import json
+s=json.load(open(".claude/settings.json"))
+t=[h.get("timeout",600) for e in s.get("hooks",{}).get("Stop",[]) for h in e.get("hooks",[]) if "stop-gate.sh" in h.get("command","")]
+print(t[0] if t else "")' 2>/dev/null || jq -r '[.hooks.Stop[]?.hooks[]? | select(.command|contains("stop-gate.sh")) | (.timeout // 600)][0] // ""' .claude/settings.json 2>/dev/null)
+if [ -z "$STOP_TIMEOUT" ]; then
+  echo ".claude/settings.json hooks.Stop에 stop-gate.sh가 등록되어 있지 않음."; STOP_OK=0
+elif [ "$STOP_TIMEOUT" -le "${GOTECHY_STOP_GATE_TIMEOUT:-240}" ] 2>/dev/null; then
+  echo "Stop 훅 timeout(${STOP_TIMEOUT}s)이 내부 타임아웃(${GOTECHY_STOP_GATE_TIMEOUT:-240}s)보다 크지 않음 — 멈춘 게이트가 판정 없이 종료를 허용하게 된다."; STOP_OK=0
+fi
+if [ "$STOP_OK" = "1" ]; then
+  bash scripts/test-stop-gate.sh || STOP_OK=0
+fi
+[ "$STOP_OK" = "0" ] && FAIL=1
+
+echo
+echo "[7] 템플릿 잔재 안내"
 echo "  - README.md는 하네스 설명서다 → 프로젝트 README로 교체 권장"
 echo "  - docs/references/research/ 는 하네스 리서치 원문 → 유지하거나 하네스 원본으로 반납"
 
